@@ -1,0 +1,34 @@
+import json
+import pandas as pd
+import os
+
+# Load latest JSON file
+data_folder = "data"
+
+files = [f for f in os.listdir(data_folder) if f.endswith(".json")]
+latest_file = sorted(files)[-1]
+
+with open(os.path.join(data_folder, latest_file), "r", encoding="utf-8") as f:
+    data = json.load(f)
+
+# Convert to DataFrame
+df = pd.DataFrame(data)
+
+# --- Cleaning ---
+# Remove duplicates
+df = df.drop_duplicates(subset="post_id")
+
+# Fill missing values
+df["score"] = df["score"].fillna(0)
+df["num_comments"] = df["num_comments"].fillna(0)
+df["author"] = df["author"].fillna("unknown")
+
+# Remove rows with no title
+df = df[df["title"].notna()]
+
+# Save CSV
+output_path = os.path.join(data_folder, "trends_cleaned.csv")
+df.to_csv(output_path, index=False)
+
+print(f"Cleaned data saved to {output_path}")
+print(f"Total rows after cleaning: {len(df)}")

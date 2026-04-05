@@ -1,0 +1,31 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load cleaned data
+df = pd.read_csv("data/trends_cleaned.csv")
+
+# --- Plot 1: Posts per category ---
+df["category"].value_counts().plot(kind="bar", color="skyblue")
+plt.title("Number of Posts per Category")
+plt.xlabel("Category")
+plt.ylabel("Count")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
+
+# --- Plot 2: Average score per category ---
+df.groupby("category")["score"].mean().plot(kind="bar", color="orange")
+plt.title("Average Score per Category")
+plt.xlabel("Category")
+plt.ylabel("Score")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
+
+# --- Plot 3: Comments vs Score scatter ---
+plt.scatter(df["score"], df["num_comments"], alpha=0.5)
+plt.title("Score vs Comments")
+plt.xlabel("Score")
+plt.ylabel("Comments")
+plt.tight_layout()
+plt.show()

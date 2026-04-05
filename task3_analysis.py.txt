@@ -1,0 +1,25 @@
+import pandas as pd
+import numpy as np
+
+# Load cleaned data
+df = pd.read_csv("data/trends_cleaned.csv")
+
+# --- Basic Analysis ---
+
+# Total posts per category
+category_counts = df["category"].value_counts()
+
+# Average score per category
+avg_scores = df.groupby("category")["score"].mean()
+
+# Average comments per category
+avg_comments = df.groupby("category")["num_comments"].mean()
+
+# Top 5 highest scoring posts
+top_posts = df.sort_values(by="score", ascending=False).head(5)
+
+# --- Print Results ---
+print("\nPosts per category:\n", category_counts)
+print("\nAverage score per category:\n", avg_scores)
+print("\nAverage comments per category:\n", avg_comments)
+print("\nTop 5 posts:\n", top_posts[["title", "score"]])
